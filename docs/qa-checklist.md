@@ -6,7 +6,7 @@
 - [x] Figma: редактируемые desktop 1440 и mobile 360 artboards.
 - JS ~244 kB (gzip 76.4 kB), CSS ~16.4 kB (gzip 4.46 kB).
 ## DevTools responsive
-Открыть npm run dev → Chrome DevTools → Toggle device toolbar. Проверить document.documentElement.scrollWidth === window.innerWidth, прокрутку таблицы отдельно и сохранить скриншоты.
+Открыть npm run dev → Chrome DevTools → Toggle device toolbar. Проверить document.documentElement.scrollWidth === document.documentElement.clientWidth, прокрутку таблицы отдельно и сохранить скриншоты.
 | Ширина | Что проверить | Результат / снимок |
 |---|---|---|
 | 360 | мобильное меню, форма, scroll таблицы | ожидает браузерного теста |
@@ -40,3 +40,14 @@
 ## Ограничение проверки
 Локальный production build и unit-тесты выполнены. Браузерные/сетевые проверки требуют доступа к локальному серверу и браузеру вне ограниченной среды. 
 
+
+## Проверка публичного сайта в Chrome (28.12.2026)
+- URL: https://svet-studio-booking.netlify.app/ — открыт без авторизации.
+- Viewport 1536 px: clientWidth = scrollWidth = 1521 px, горизонтального скролла страницы нет.
+- Hero и три карточки: изображения загружены.
+- Фильтр цены до 10 000 ₸: только Песочный зал.
+- Быстрый просмотр: диалог открывается, Esc закрывает и восстанавливает фокус.
+- Белый зал + Godox AD600 Pro, 2 часа: 29 000 ₸.
+- Пустая заявка: aria-invalid на обязательных полях.
+- Валидная демонстрационная заявка: отображено подтверждение с суммой, серверной отправки нет.
+- Lighthouse, второй браузер и снимки 4 заданных размеров ещё не подтверждены.
