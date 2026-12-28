@@ -6,7 +6,7 @@
 ## Ссылки
 - [Figma — desktop / mobile wireframes](https://www.figma.com/design/mCuoDZusImSnoO16vWHSEB)
 - [GitHub — исходный код](https://github.com/goodmir100/svet-studio-booking)
-- Netlify: **[вставить ссылку после публикации]**
+- [Netlify — опубликованный сайт](https://svet-studio-booking.netlify.app/)
 
 ## Запуск
 Node.js 22+, npm.
@@ -48,15 +48,7 @@ Select-String -Path dist/assets/*.css -Pattern '-webkit-|-moz-|-ms-'
 5. Build, тесты, QA, публикация.
 
 ## Публикация
-Создать GitHub репозиторий svet-studio-booking, затем в PowerShell из папки проекта:
-```powershell
-git init -b main
-git add .
-git commit -m "feat: implement topic 13 studio booking"
-git remote add origin https://github.com/goodmir100/svet-studio-booking.git
-git push -u origin main
-```
-В Netlify: Add new project → Import an existing project → GitHub → выбрать репозиторий. Build command npm run build, publish directory dist. После публикации добавить URL в README и Footer.
+GitHub: исходники находятся в репозитории по ссылке выше. Netlify: опубликована production-сборка dist вручную (без автоматического CI/CD). Для обновления выполните npm run build и загрузите содержимое dist в Netlify. Для автоматического деплоя подключите GitHub в настройках Netlify; build command npm run build, publish directory dist.
 
 ## Дополнительно
 - [Figma spec](docs/figma-spec.md)
